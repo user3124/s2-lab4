@@ -24,12 +24,12 @@ namespace lab4 {
       File.WriteAllText(path, Content);
     }
 
-    // Создание снимка
+    // Создаем снимок текущего состояния объекта
     public TextMemento SaveState() {
       return new TextMemento(Content);
     }
 
-    // Восстановление состояния
+    // Восстановливаем состояние из снимка
     public void RestoreState(TextMemento memento) {
       Content = memento.SavedContent;
     }

@@ -21,9 +21,11 @@ namespace lab4 {
     public void Edit() {
       Console.WriteLine("Введите новый текст:");
 
-      // Сохраняем состояние перед изменением (Memento)
+      // TextEditor обращается к TextFile и просит сделать снимок состояния
+      // TextFile создает Memento и передает в TextHistory
       _history.Save(_textFile.SaveState());
 
+      // Изменяем состояние внутри TextFile
       string newContent = Console.ReadLine();
       _textFile.Content = newContent;
     }
@@ -33,6 +35,7 @@ namespace lab4 {
       Console.WriteLine(_textFile.Content);
     }
 
+    // Получаем последний сохраненный снимок из истории
     public void Undo() {
       TextMemento memento = _history.Undo();
 
